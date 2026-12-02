@@ -1,0 +1,2 @@
+Web build of Hoop Build Lab. Route: scratch copy with react-native-web and @expo/metro-runtime installed (real package.json untouched, allowlist enforced). Overlay = web-only edits: src/webShim.ts (Alert to browser dialogs), src/app/_layout.tsx (phone column, links footer), public/ (html with noindex, manifest, icons), app.json web block (bundler metro, output single). Build: npx expo export -p web.
+Post-export step: mv assets/node_modules assets/vendor and sed the bundle path (Vercel drops node_modules folders on deploy, which 404s the icon font).
