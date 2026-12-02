@@ -12,8 +12,8 @@ P="$(cd "$(dirname "$0")/.." && pwd)"
 
 if [ "${1:-}" = "--check" ]; then
   test -f "$P/web/overlay/src/app/_layout.tsx" && test -f "$P/web/overlay/src/webShim.ts"
-  test -f "$P/web/overlay/public/index.html" && grep -q 'name="robots" content="noindex' "$P/web/overlay/public/index.html"
-  test -f "$P/web/vercel.json" && grep -q 'X-Robots-Tag' "$P/web/vercel.json"
+  test -f "$P/web/overlay/public/index.html" && test -f "$P/web/vercel.json"
+  ! grep -qi 'noindex' "$P/web/overlay/public/index.html" "$P/web/vercel.json"   # listed on purpose since 2026-12-02
   ! grep -q '"react-native-web"' "$P/package.json"   # must stay out of the real project
   echo "build_web --check: PASS"; exit 0
 fi
